@@ -42,14 +42,141 @@ func _build_boundary() -> void:
 	var thickness := 2.0
 	var mat := _plain_material(Color(0.48, 0.39, 0.30), 0.95)
 
-	for i in 4:
-		var sign := 1.0 if i % 2 == 0 else -1.0
-		var pos := Vector3(0.0, wall_height * 0.5, sign * half)
-		var size := Vector3(extent + thickness * 2.0, wall_height, thickness)
-		if i >= 2:
-			pos = Vector3(sign * half, wall_height * 0.5, 0.0)
-			size = Vector3(thickness, wall_height, extent + thickness * 2.0)
-		_add_box(pos, size, mat)
+	# Leave a broad southern opening for the main city entrance.
+	# The opening aligns with the existing north-south road at X = 23.
+	var entrance_x := BLOCK_SIZE * 0.5
+	var opening_half_width := 18.0
+	var left_length := entrance_x - opening_half_width + half
+	var right_length := half - (entrance_x + opening_half_width)
+	_add_box(
+		Vector3(-half + left_length * 0.5, wall_height * 0.5, half),
+		Vector3(left_length, wall_height, thickness), mat)
+	_add_box(
+		Vector3(entrance_x + opening_half_width + right_length * 0.5, wall_height * 0.5, half),
+		Vector3(right_length, wall_height, thickness), mat)
+
+	# Other three edges remain closed as before.
+	_add_box(Vector3(0.0, wall_height * 0.5, -half),
+		Vector3(extent + thickness * 2.0, wall_height, thickness), mat)
+	_add_box(Vector3(-half, wall_height * 0.5, 0.0),
+		Vector3(thickness, wall_height, extent + thickness * 2.0), mat)
+	_add_box(Vector3(half, wall_height * 0.5, 0.0),
+		Vector3(thickness, wall_height, extent + thickness * 2.0), mat)
+
+	_build_main_entrance(entrance_x, half)
+
+
+func _build_main_entrance(centre_x: float, boundary_z: float) -> void:
+	# Raised central island leaves two clear vehicle lanes around the welcome sign.
+	var island_mat := _plain_material(Color(0.78, 0.74, 0.66), 0.94)
+	var base_z := boundary_z - 13.0
+	_add_box(Vector3(centre_x, 0.24, base_z),
+		Vector3(10.5, 0.48, 18.0), island_mat)
+
+	# White masonry pedestal and the large rectangular welcome board.
+	var pedestal_mat := _plain_material(Color(0.86, 0.84, 0.78), 0.88)
+	var board_mat := _plain_material(Color(0.91, 0.90, 0.84), 0.9)
+	var rust_mat := _plain_material(Color(0.30, 0.20, 0.14), 0.92)
+	var sign_z := base_z - 0.5
+	_add_box(Vector3(centre_x, 1.15, sign_z),
+		Vector3(9.8, 1.8, 1.8), pedestal_mat)
+	_add_box(Vector3(centre_x, 3.65, sign_z),
+		Vector3(9.2, 3.2, 0.42), board_mat)
+	# A weathered, shallow metal canopy above the sign.
+	_add_box(Vector3(centre_x, 5.42, sign_z),
+		Vector3(10.0, 0.22, 1.35), rust_mat)
+	_add_box(Vector3(centre_x - 4.65, 5.27, sign_z),
+		Vector3(0.16, 0.34, 1.0), rust_mat)
+	_add_box(Vector3(centre_x + 4.65, 5.27, sign_z),
+		Vector3(0.16, 0.34, 1.0), rust_mat)
+
+	# Text is separated into lines to preserve the hierarchy of the real sign.
+	_add_entrance_label("مدينة الله أكبر", Vector3(centre_x, 4.82, sign_z + 0.25),
+		Color(0.08, 0.30, 0.13), 34)
+	_add_entrance_label("البوكمال", Vector3(centre_x, 3.55, sign_z + 0.25),
+		Color(0.72, 0.08, 0.07), 58)
+	_add_box(Vector3(centre_x, 2.42, sign_z + 0.24),
+		Vector3(8.7, 0.58, 0.08),
+		_plain_material(Color(0.18, 0.48, 0.24), 0.85))
+	_add_entrance_label("ترحب بكم", Vector3(centre_x, 2.43, sign_z + 0.34),
+		Color(1.0, 1.0, 1.0), 30)
+
+	# Palm silhouette on the left and a slim mosque minaret in the centre motif.
+	_build_entrance_palm(centre_x - 3.2, sign_z + 0.5)
+	_add_box(Vector3(centre_x, 4.55, sign_z + 0.52),
+		Vector3(0.20, 1.65, 0.12),
+		_plain_material(Color(0.77, 0.75, 0.67), 0.8))
+	_add_box(Vector3(centre_x, 5.43, sign_z + 0.52),
+		Vector3(0.48, 0.12, 0.18),
+		_plain_material(Color(0.77, 0.75, 0.67), 0.8))
+
+	# Small Syrian tricolour flags on poles flanking the approach.
+	_build_entrance_flag(centre_x - 13.0, boundary_z - 5.0)
+	_build_entrance_flag(centre_x + 13.0, boundary_z - 5.0)
+	_build_entrance_flag(centre_x - 13.0, boundary_z - 28.0)
+	_build_entrance_flag(centre_x + 13.0, boundary_z - 28.0)
+
+
+func _add_entrance_label(value: String, pos: Vector3, colour: Color, size: int) -> void:
+	var label := Label3D.new()
+	label.text = value
+	label.position = pos
+	label.font_size = size
+	label.pixel_size = 0.012
+	label.modulate = colour
+	label.outline_size = 6
+	label.outline_modulate = Color(0.16, 0.14, 0.12, 0.9)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.rotation.y = PI
+	add_child(label)
+
+
+func _build_entrance_palm(x: float, z: float) -> void:
+	var trunk_mat := _plain_material(Color(0.34, 0.23, 0.13), 0.95)
+	var leaf_mat := _plain_material(Color(0.20, 0.36, 0.16), 0.92)
+	var trunk := MeshInstance3D.new()
+	var trunk_mesh := CylinderMesh.new()
+	trunk_mesh.top_radius = 0.16
+	trunk_mesh.bottom_radius = 0.25
+	trunk_mesh.height = 2.4
+	trunk.mesh = trunk_mesh
+	trunk.material_override = trunk_mat
+	trunk.position = Vector3(x, 1.45, z)
+	add_child(trunk)
+	for i in 6:
+		var leaf := MeshInstance3D.new()
+		var leaf_mesh := BoxMesh.new()
+		leaf_mesh.size = Vector3(0.28, 0.10, 1.7)
+		leaf.mesh = leaf_mesh
+		leaf.material_override = leaf_mat
+		leaf.position = Vector3(x, 2.65, z)
+		leaf.rotation = Vector3(-0.25, TAU * float(i) / 6.0, 0.0)
+		add_child(leaf)
+
+
+func _build_entrance_flag(x: float, z: float) -> void:
+	var pole_mat := _plain_material(Color(0.28, 0.28, 0.26), 0.72)
+	var pole := MeshInstance3D.new()
+	var pole_mesh := CylinderMesh.new()
+	pole_mesh.top_radius = 0.045
+	pole_mesh.bottom_radius = 0.065
+	pole_mesh.height = 7.0
+	pole.mesh = pole_mesh
+	pole.material_override = pole_mat
+	pole.position = Vector3(x, 3.5, z)
+	add_child(pole)
+
+	var flag := MeshInstance3D.new()
+	var flag_mesh := BoxMesh.new()
+	flag_mesh.size = Vector3(2.0, 1.15, 0.035)
+	flag.mesh = flag_mesh
+	flag.position = Vector3(x + 1.0, 5.65, z)
+	var flag_mat := StandardMaterial3D.new()
+	flag_mat.albedo_color = Color(0.18, 0.42, 0.20)
+	flag_mat.roughness = 0.95
+	flag.material_override = flag_mat
+	add_child(flag)
 
 
 func _build_ground() -> void:
