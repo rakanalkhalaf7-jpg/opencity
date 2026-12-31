@@ -109,10 +109,10 @@ func _build_main_entrance(centre_x: float, boundary_z: float) -> void:
 
 	# Palm silhouette on the left and a slim mosque minaret in the centre motif.
 	_build_entrance_palm(centre_x - 3.2, sign_z + 0.5)
-	_add_box(Vector3(centre_x, 4.55, sign_z + 0.52),
-		Vector3(0.20, 1.65, 0.12),
+	_add_box(Vector3(centre_x, 4.08, sign_z + 0.52),
+		Vector3(0.20, 0.92, 0.12),
 		_plain_material(Color(0.77, 0.75, 0.67), 0.8))
-	_add_box(Vector3(centre_x, 5.43, sign_z + 0.52),
+	_add_box(Vector3(centre_x, 4.58, sign_z + 0.52),
 		Vector3(0.48, 0.12, 0.18),
 		_plain_material(Color(0.77, 0.75, 0.67), 0.8))
 
