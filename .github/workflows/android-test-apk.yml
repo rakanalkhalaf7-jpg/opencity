@@ -18,6 +18,8 @@ jobs:
           ref: bukamal-city
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - name: Install Godot 4.7 with export templates
         uses: chickensoft-games/setup-godot@v2
         with:
