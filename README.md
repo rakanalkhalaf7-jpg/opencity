@@ -1,6 +1,6 @@
-# OpenCity
+# مدينة البوكمال | Al-Bukamal Drive
 
-An open-world driving prototype built on **Godot 4.7**: everything open source,
+An open-world driving prototype inspired by **Al-Bukamal, eastern Syria**, built on **Godot 4.7**. The project keeps the original open-source driving systems while reshaping the procedural town with low-rise homes, local shopfronts, warm desert colours and a small public square. Everything remains open source,
 nothing depending on another game's assets. Walk, drive cars and a truck, fly a
 helicopter and hit stunt ramps in a procedurally built city with ambient
 traffic and pedestrians.
