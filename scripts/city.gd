@@ -122,6 +122,60 @@ func _build_main_entrance(centre_x: float, boundary_z: float) -> void:
 	_build_entrance_flag(centre_x - 13.0, boundary_z - 28.0)
 	_build_entrance_flag(centre_x + 13.0, boundary_z - 28.0)
 
+	# Utility poles and overhead cables frame the dusty roadside approach.
+	_build_entrance_utilities(boundary_z)
+
+	# Short dashed lane guides lead vehicles around the central island.
+	_build_entrance_lane_marks(centre_x, boundary_z)
+
+
+func _build_entrance_utilities(boundary_z: float) -> void:
+	var pole_mat := _plain_material(Color(0.31, 0.29, 0.25), 0.92)
+	var wire_mat := _plain_material(Color(0.12, 0.12, 0.11), 0.75)
+	var pole_xs := [-8.0, BLOCK_SIZE + 8.0]
+	var pole_zs := [boundary_z - 7.0, boundary_z - 34.0]
+	for x in pole_xs:
+		for z in pole_zs:
+			var pole := MeshInstance3D.new()
+			var pole_mesh := CylinderMesh.new()
+			pole_mesh.top_radius = 0.10
+			pole_mesh.bottom_radius = 0.16
+			pole_mesh.height = 8.5
+			pole.mesh = pole_mesh
+			pole.material_override = pole_mat
+			pole.position = Vector3(x, 4.25, z)
+			add_child(pole)
+
+			var crossarm := MeshInstance3D.new()
+			var arm_mesh := BoxMesh.new()
+			arm_mesh.size = Vector3(1.7, 0.12, 0.16)
+			crossarm.mesh = arm_mesh
+			crossarm.material_override = pole_mat
+			crossarm.position = Vector3(x, 8.35, z)
+			add_child(crossarm)
+
+		# One simple overhead cable between the two poles on this side.
+		var cable := MeshInstance3D.new()
+		var cable_mesh := BoxMesh.new()
+		cable_mesh.size = Vector3(0.045, 0.045, absf(pole_zs[0] - pole_zs[1]))
+		cable.mesh = cable_mesh
+		cable.material_override = wire_mat
+		cable.position = Vector3(x, 8.42, (pole_zs[0] + pole_zs[1]) * 0.5)
+		add_child(cable)
+
+
+func _build_entrance_lane_marks(centre_x: float, boundary_z: float) -> void:
+	var paint := _plain_material(Color(0.78, 0.76, 0.68), 0.82)
+	for lane_x in [centre_x - 11.0, centre_x + 11.0]:
+		for i in 5:
+			var mark := MeshInstance3D.new()
+			var mark_mesh := BoxMesh.new()
+			mark_mesh.size = Vector3(0.16, 0.025, 2.2)
+			mark.mesh = mark_mesh
+			mark.material_override = paint
+			mark.position = Vector3(lane_x, 0.066, boundary_z - 4.0 - i * 6.0)
+			add_child(mark)
+
 
 func _add_entrance_label(value: String, pos: Vector3, colour: Color, size: int) -> void:
 	var label := Label3D.new()
