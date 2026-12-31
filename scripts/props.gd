@@ -157,7 +157,7 @@ func _build_ramps() -> void:
 
 
 func _lamp(base: Vector3) -> void:
-	var body := StaticBody3D.new()
+	var body := Node3D.new()
 	body.position = base + Vector3(0.0, SIDEWALK_HEIGHT, 0.0)
 
 	var pole := MeshInstance3D.new()
@@ -179,10 +179,5 @@ func _lamp(base: Vector3) -> void:
 	head.position = Vector3(0.0, 4.5, 0.0)
 	body.add_child(head)
 
-	var col := CollisionShape3D.new()
-	var shape := BoxShape3D.new()
-	shape.size = Vector3(0.2, 4.4, 0.2)
-	col.shape = shape
-	col.position = Vector3(0.0, 2.2, 0.0)
-	body.add_child(col)
+	# Decorative lamp posts do not need physics bodies or collision shapes.
 	add_child(body)
