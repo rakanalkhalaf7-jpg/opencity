@@ -39,3 +39,4 @@ jobs:
           run_checked godot --headless --path . --quit-after 3
           run_checked godot --headless --path . -- --walk
           run_checked godot --headless --path . -- --drive
+          run_checked godot --headless --path . -- --entrance
