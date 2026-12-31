@@ -25,7 +25,7 @@ func _ready() -> void:
 	for mode in ["walk", "drive", "boost", "fly", "entrance"]:
 		if "--" + mode in args:
 			_test = mode
-			_frames_left = 240 if mode == "entrance" else TEST_FRAMES
+			_frames_left = 180 if mode == "entrance" else TEST_FRAMES
 			_test_total_frames = _frames_left
 
 
@@ -89,6 +89,23 @@ func _physics_process(_delta: float) -> void:
 				upright, subject.global_position])
 
 	if _frames_left == 0:
+		# Fail the smoke test if the car does not travel straight and upright.
+		if _test == "drive" or _test == "entrance":
+			var test_vehicle := subject as VehicleBody3D
+			if test_vehicle == null:
+				push_error("vehicle smoke test: active subject is not a VehicleBody3D")
+			else:
+				var final_pos := test_vehicle.global_position
+				var upright_final := test_vehicle.global_transform.basis.y.y
+				if _test == "drive" and (
+						final_pos.z > -40.0 or absf(final_pos.x - 23.0) > 1.0
+						or final_pos.y < 0.3 or upright_final < 0.8):
+					push_error("drive smoke test failed: car did not travel straight and upright")
+				if _test == "entrance" and (
+						final_pos.z < 145.0 or final_pos.z > 160.0
+						or absf(final_pos.x - 12.0) > 1.0
+						or final_pos.y < 0.3 or upright_final < 0.8):
+					push_error("entrance smoke test failed: car did not clear the welcome sign lane")
 		_send_key(KEY_W, false)
 		_send_key(KEY_SHIFT, false)
 		_send_key(KEY_SPACE, false)
