@@ -67,7 +67,13 @@ func _build_boundary() -> void:
 
 
 func _build_main_entrance(centre_x: float, boundary_z: float) -> void:
-	# Raised central island leaves two clear vehicle lanes around the welcome sign.
+	# Widen the approach into a forecourt that joins the two existing side streets.
+	# The two lanes pass on either side of the central welcome-sign island.
+	var apron_mat := _plain_material(Color(0.19, 0.19, 0.18), 0.96)
+	_add_box(Vector3(centre_x, 0.025, boundary_z - 18.0),
+		Vector3(BLOCK_SIZE, 0.05, 36.0), apron_mat)
+
+	# Raised central island leaves two generous vehicle lanes around the welcome sign.
 	var island_mat := _plain_material(Color(0.78, 0.74, 0.66), 0.94)
 	var base_z := boundary_z - 13.0
 	_add_box(Vector3(centre_x, 0.24, base_z),
@@ -225,6 +231,10 @@ func _build_ground() -> void:
 
 
 func _build_block(gx: int, gz: int) -> void:
+	# Keep the block immediately inside the southern gate clear for the entrance forecourt.
+	if gx == 3 and gz == GRID - 1:
+		return
+
 	var extent := float(GRID) * BLOCK_SIZE
 	var centre := Vector3(
 		-extent * 0.5 + gx * BLOCK_SIZE + BLOCK_SIZE * 0.5,
