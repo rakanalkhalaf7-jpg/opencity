@@ -14,6 +14,7 @@ var _shot_count := 0
 
 var _test := ""
 var _frames_left := -1
+var _test_total_frames := TEST_FRAMES
 
 
 func _ready() -> void:
@@ -21,10 +22,11 @@ func _ready() -> void:
 	if "--shot" in args:
 		# Give the city a moment to build and the car to settle on its suspension.
 		_auto_frames = 120
-	for mode in ["walk", "drive", "boost", "fly"]:
+	for mode in ["walk", "drive", "boost", "fly", "entrance"]:
 		if "--" + mode in args:
 			_test = mode
-			_frames_left = TEST_FRAMES
+			_frames_left = 240 if mode == "entrance" else TEST_FRAMES
+			_test_total_frames = _frames_left
 
 
 func _process(_delta: float) -> void:
@@ -45,6 +47,15 @@ func _physics_process(_delta: float) -> void:
 
 	# The vehicle tests need to actually get in first, through the real code path.
 	if _test != "walk" and game.driving == null:
+		if _test == "entrance":
+			# Place the player car in the right-hand approach lane and drive past the monument.
+			var test_car := game.get_node_or_null("Car") as VehicleBody3D
+			if test_car == null:
+				push_error("entrance test: player car not found")
+				get_tree().quit()
+				return
+			test_car.global_transform = Transform3D(Basis(Vector3.UP, PI), Vector3(12.0, 1.0, 125.0))
+			game.player.global_position = test_car.global_position + Vector3(2.0, 0.0, 0.0)
 		if _test == "fly":
 			# The heli lives on the north-edge pad; teleport the player next to it.
 			var heli: Node3D = null
@@ -74,7 +85,7 @@ func _physics_process(_delta: float) -> void:
 		if subject is Node3D:
 			upright = subject.global_transform.basis.y.y
 		print("%s test: frame %d  speed %.1f km/h  upright %.2f  pos %v"
-			% [_test, TEST_FRAMES - _frames_left, subject.get_speed_kmh(),
+			% [_test, _test_total_frames - _frames_left, subject.get_speed_kmh(),
 				upright, subject.global_position])
 
 	if _frames_left == 0:
