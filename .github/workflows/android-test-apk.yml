@@ -1,6 +1,8 @@
 name: Build Android test APK
 
 on:
+  push:
+    branches: [bukamal-city]
   workflow_dispatch:
 
 permissions:
