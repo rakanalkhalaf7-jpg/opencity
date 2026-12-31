@@ -1,0 +1,38 @@
+name: Build Android test APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-debug:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out bukamal-city
+        uses: actions/checkout@v4
+        with:
+          ref: bukamal-city
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install Godot 4.7 with export templates
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.0
+          use-dotnet: false
+          include-templates: true
+          cache: true
+      - name: Import project resources
+        run: godot --headless --editor --path . --quit
+      - name: Export debug APK
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-debug "Android" build/AlBukamal-debug.apk
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlBukamal-Android-test
+          path: build/AlBukamal-debug.apk
+          if-no-files-found: error
+          retention-days: 14
