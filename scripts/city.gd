@@ -212,7 +212,7 @@ func _build_entrance_side_shops(centre_x: float, boundary_z: float) -> void:
 	var roof := _plain_material(Color(0.52, 0.43, 0.34), 0.96)
 	var glass := _plain_material(Color(0.12, 0.17, 0.19), 0.42)
 	for side in [-1.0, 1.0]:
-		var x := centre_x + side * 29.0
+		var x: float = centre_x + float(side) * 29.0
 		var z := boundary_z - 15.0
 		_add_box(Vector3(x, 2.2, z), Vector3(10.0, 4.4, 9.0), wall)
 		_add_box(Vector3(x, 4.48, z), Vector3(10.3, 0.18, 9.3), roof)
