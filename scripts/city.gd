@@ -117,8 +117,8 @@ func _build_main_entrance(centre_x: float, boundary_z: float) -> void:
 		_plain_material(Color(0.77, 0.75, 0.67), 0.8))
 
 	# Small Syrian tricolour flags on poles flanking the approach.
-	_build_entrance_flag(centre_x - 13.0, boundary_z - 5.0)
-	_build_entrance_flag(centre_x + 13.0, boundary_z - 5.0)
+	_build_entrance_flag(centre_x - 17.0, boundary_z - 5.0)
+	_build_entrance_flag(centre_x + 17.0, boundary_z - 5.0)
 	_build_entrance_flag(centre_x - 13.0, boundary_z - 28.0)
 	_build_entrance_flag(centre_x + 13.0, boundary_z - 28.0)
 
