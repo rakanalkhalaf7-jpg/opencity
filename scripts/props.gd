@@ -34,9 +34,9 @@ func _ready() -> void:
 				-extent * 0.5 + gx * BLOCK_SIZE + BLOCK_SIZE * 0.5,
 				0.0,
 				-extent * 0.5 + gz * BLOCK_SIZE + BLOCK_SIZE * 0.5)
+			# Two lamps per block keep the town readable while limiting draw/physics nodes on phones.
 			for corner: Vector3 in [
-					Vector3(-offset, 0, -offset), Vector3(offset, 0, -offset),
-					Vector3(offset, 0, offset), Vector3(-offset, 0, offset)]:
+					Vector3(-offset, 0, -offset), Vector3(offset, 0, offset)]:
 				_lamp(centre + corner)
 
 	# A modest planted public square in the centre of town.
