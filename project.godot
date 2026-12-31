@@ -5,8 +5,8 @@ config_version=5
 
 [application]
 
-config/name="OpenCity"
-config/description="Open-world prototype. Everything here is placeholder - built to be replaced."
+config/name="مدينة البوكمال"
+config/description="تجربة قيادة واستكشاف ثلاثية الأبعاد مستوحاة من مدينة البوكمال في شرق سوريا."
 run/main_scene="res://scenes/world.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
