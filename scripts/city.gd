@@ -391,6 +391,84 @@ func _build_block(gx: int, gz: int) -> void:
 			if is_shop:
 				_add_shop_details(Vector3(px, SIDEWALK_HEIGHT, pz), w, d, height)
 
+			# Roof equipment and balconies give the low-rise blocks a lived-in local silhouette.
+			var roof_y := SIDEWALK_HEIGHT + height + parapet_height
+			if _rng.randf() < 0.38:
+				_add_roof_water_tank(Vector3(px, roof_y, pz))
+			if _rng.randf() < 0.26:
+				_add_balcony(Vector3(px, SIDEWALK_HEIGHT, pz), w, d, height)
+			if _rng.randf() < 0.18:
+				_add_wall_ac_unit(Vector3(px, SIDEWALK_HEIGHT, pz), w, d, height)
+
+
+func _add_roof_water_tank(roof_centre: Vector3) -> void:
+	var tank_mat := _plain_material(Color(0.27, 0.34, 0.36), 0.78)
+	var stand_mat := _plain_material(Color(0.43, 0.39, 0.33), 0.92)
+	var stand := MeshInstance3D.new()
+	var stand_mesh := BoxMesh.new()
+	stand_mesh.size = Vector3(1.25, 0.18, 1.25)
+	stand.mesh = stand_mesh
+	stand.material_override = stand_mat
+	stand.position = Vector3(roof_centre.x + 2.0, roof_centre.y + 0.10, roof_centre.z + 1.5)
+	add_child(stand)
+
+	var tank := MeshInstance3D.new()
+	var tank_mesh := CylinderMesh.new()
+	tank_mesh.top_radius = 0.52
+	tank_mesh.bottom_radius = 0.52
+	tank_mesh.height = 1.25
+	tank_mesh.radial_segments = 12
+	tank.mesh = tank_mesh
+	tank.material_override = tank_mat
+	tank.position = Vector3(roof_centre.x + 2.0, roof_centre.y + 0.82, roof_centre.z + 1.5)
+	add_child(tank)
+
+	# A small satellite dish on the opposite roof corner.
+	var dish := MeshInstance3D.new()
+	var dish_mesh := SphereMesh.new()
+	dish_mesh.radius = 0.58
+	dish_mesh.height = 0.18
+	dish_mesh.radial_segments = 12
+	dish_mesh.rings = 4
+	dish.mesh = dish_mesh
+	dish.scale = Vector3(1.0, 0.24, 1.0)
+	dish.material_override = _plain_material(Color(0.66, 0.65, 0.59), 0.72)
+	dish.position = Vector3(roof_centre.x - 2.0, roof_centre.y + 0.24, roof_centre.z - 1.5)
+	dish.rotation.x = -0.28
+	add_child(dish)
+
+
+func _add_balcony(base: Vector3, width: float, depth: float, height: float) -> void:
+	var concrete := _plain_material(Color(0.70, 0.65, 0.56), 0.92)
+	var rail := _plain_material(Color(0.32, 0.31, 0.28), 0.76)
+	var front_z := base.z - depth * 0.5 - 0.48
+	var balcony_y := base.y + height * 0.62
+	var balcony_width := minf(width * 0.56, 4.8)
+	_add_visual_box(Vector3(base.x, balcony_y, front_z),
+		Vector3(balcony_width, 0.14, 0.92), concrete)
+	_add_visual_box(Vector3(base.x, balcony_y + 0.48, front_z - 0.40),
+		Vector3(balcony_width, 0.08, 0.08), rail)
+	for side in [-1.0, 1.0]:
+		_add_visual_box(Vector3(base.x + side * balcony_width * 0.5, balcony_y + 0.25, front_z),
+			Vector3(0.08, 0.50, 0.90), rail)
+
+
+func _add_wall_ac_unit(base: Vector3, width: float, depth: float, height: float) -> void:
+	var ac_mat := _plain_material(Color(0.78, 0.78, 0.72), 0.72)
+	_add_visual_box(
+		Vector3(base.x + width * 0.5 + 0.18, base.y + height * 0.58, base.z + depth * 0.12),
+		Vector3(0.42, 0.38, 0.62), ac_mat)
+
+
+func _add_visual_box(pos: Vector3, size: Vector3, material: Material) -> void:
+	var mesh := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = size
+	mesh.mesh = box
+	mesh.material_override = material
+	mesh.position = pos
+	add_child(mesh)
+
 
 func _build_square(centre: Vector3, inner: float) -> void:
 	_add_box(
@@ -424,9 +502,27 @@ func _add_shop_details(base: Vector3, width: float, depth: float, height: float)
 		Vector3(width * 0.72, 0.22, 0.75),
 		awning_mat)
 	_add_box(
-		Vector3(base.x, base.y + 1.45, front_z - 0.03),
-		Vector3(width * 0.62, 1.45, 0.12),
+		Vector3(base.x - width * 0.02, base.y + 1.45, front_z - 0.03),
+		Vector3(width * 0.56, 1.45, 0.12),
 		window_mat)
+	# Timber-coloured entry door and a small shop fascia above the awning.
+	_add_visual_box(
+		Vector3(base.x + width * 0.36, base.y + 1.05, front_z - 0.08),
+		Vector3(width * 0.18, 2.05, 0.14),
+		_plain_material(Color(0.34, 0.23, 0.15), 0.9))
+	_add_visual_box(
+		Vector3(base.x, base.y + 3.12, front_z - 0.05),
+		Vector3(width * 0.72, 0.54, 0.16),
+		_plain_material(Color(0.16, 0.34, 0.25), 0.88))
+	var shop_label := Label3D.new()
+	shop_label.text = "بقالة"
+	shop_label.position = Vector3(base.x, base.y + 3.12, front_z - 0.15)
+	shop_label.font_size = 24
+	shop_label.pixel_size = 0.010
+	shop_label.modulate = Color(1.0, 0.94, 0.78)
+	shop_label.outline_size = 4
+	shop_label.rotation.y = PI
+	add_child(shop_label)
 
 
 func _facade_material(height: float) -> ShaderMaterial:
