@@ -24,3 +24,7 @@ jobs:
         run: godot --headless --editor --path . --quit
       - name: Load and run the main scene briefly
         run: godot --headless --path . --quit-after 3
+      - name: Run the on-foot movement smoke test
+        run: godot --headless --path . -- --walk
+      - name: Run the real vehicle-entry and driving smoke test
+        run: godot --headless --path . -- --drive
