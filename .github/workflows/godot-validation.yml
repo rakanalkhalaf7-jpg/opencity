@@ -20,11 +20,22 @@ jobs:
           use-dotnet: false
           include-templates: false
           cache: true
-      - name: Import project and parse scripts
-        run: godot --headless --editor --path . --quit
-      - name: Load and run the main scene briefly
-        run: godot --headless --path . --quit-after 3
-      - name: Run the on-foot movement smoke test
-        run: godot --headless --path . -- --walk
-      - name: Run the real vehicle-entry and driving smoke test
-        run: godot --headless --path . -- --drive
+      - name: Import, load and test movement with error checking
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_checked() {
+            local log
+            log="$(mktemp)"
+            "$@" 2>&1 | tee "$log"
+            if grep -E "SCRIPT ERROR:|ERROR:" "$log"; then
+              echo "Godot reported script or runtime errors."
+              rm -f "$log"
+              exit 1
+            fi
+            rm -f "$log"
+          }
+          run_checked godot --headless --editor --path . --quit
+          run_checked godot --headless --path . --quit-after 3
+          run_checked godot --headless --path . -- --walk
+          run_checked godot --headless --path . -- --drive
