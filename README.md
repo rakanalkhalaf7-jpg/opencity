@@ -24,6 +24,8 @@ godot --path .
 On macOS the binary lives inside the app bundle:
 `/Applications/Godot.app/Contents/MacOS/Godot --path .`
 
+The GitHub Actions validation workflow also runs headless import, scene-load, on-foot and real vehicle-entry/driving smoke tests on the `bukamal-city` branch.
+
 The first launch imports the assets into `.godot/` (ignored by git), which
 takes a few seconds.
 
