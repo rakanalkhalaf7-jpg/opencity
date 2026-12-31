@@ -24,7 +24,7 @@ godot --path .
 On macOS the binary lives inside the app bundle:
 `/Applications/Godot.app/Contents/MacOS/Godot --path .`
 
-The GitHub Actions validation workflow also runs headless import, scene-load, on-foot and real vehicle-entry/driving smoke tests on the `bukamal-city` branch, and fails when Godot reports script/runtime errors. Headless checks skip screenshots because no display texture exists.
+The GitHub Actions validation workflow also runs headless import, scene-load, on-foot and real vehicle-entry/driving smoke tests on the `bukamal-city` branch, and fails when Godot reports script/runtime errors. It also drives a test car along the entrance bypass lane. Headless checks skip screenshots because no display texture exists.
 
 The first launch imports the assets into `.godot/` (ignored by git), which
 takes a few seconds.
