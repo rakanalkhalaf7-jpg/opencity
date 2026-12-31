@@ -1,6 +1,6 @@
 # مدينة البوكمال | Al-Bukamal Drive
 
-An open-world driving prototype inspired by **Al-Bukamal, eastern Syria**, built on **Godot 4.7**. The project keeps the original open-source driving systems while reshaping the procedural town with low-rise homes, local shopfronts, warm desert colours and a small public square. Everything remains open source,
+An open-world driving prototype inspired by **Al-Bukamal, eastern Syria**, built on **Godot 4.7**. The project keeps the original open-source driving systems while reshaping the procedural town with low-rise homes, local shopfronts, warm desert colours and a small public square. The southern approach now has a split-lane welcome monument, Syrian flags, utility poles, overhead wires and roadside service shops. Everything remains open source,
 nothing depending on another game's assets. Walk, drive cars and a truck, fly a
 helicopter and hit stunt ramps in a procedurally built city with ambient
 traffic and pedestrians.
@@ -104,6 +104,10 @@ real bugs already. Each test saves its screenshot into `screenshots/`.
 - Apart from the CC0 player mannequin, everything visible is placeholder
   geometry. It exists so the driving feel and camera can be tuned before anyone
   spends time on art.
+
+## Al-Bukamal entrance
+
+The southern city entrance is a first greybox reconstruction from the supplied written reference: a raised white monument, rust-coloured canopy, Arabic welcome lettering, palm/minaret/flag emblem, two vehicle lanes, roadside shops, utility poles and flags. Exact photographic matching still needs a direct reference image and an in-engine visual review.
 
 ## Next steps
 
