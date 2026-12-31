@@ -167,16 +167,33 @@ func _build_entrance_flag(x: float, z: float) -> void:
 	pole.position = Vector3(x, 3.5, z)
 	add_child(pole)
 
-	var flag := MeshInstance3D.new()
-	var flag_mesh := BoxMesh.new()
-	flag_mesh.size = Vector3(2.0, 1.15, 0.035)
-	flag.mesh = flag_mesh
-	flag.position = Vector3(x + 1.0, 5.65, z)
-	var flag_mat := StandardMaterial3D.new()
-	flag_mat.albedo_color = Color(0.18, 0.42, 0.20)
-	flag_mat.roughness = 0.95
-	flag.material_override = flag_mat
-	add_child(flag)
+	# Three horizontal cloth bands: green, white, black, with two red stars.
+	var stripe_colours: Array[Color] = [
+		Color(0.08, 0.42, 0.18), Color(0.92, 0.91, 0.84), Color(0.10, 0.10, 0.10)]
+	for i in 3:
+		var stripe := MeshInstance3D.new()
+		var stripe_mesh := BoxMesh.new()
+		stripe_mesh.size = Vector3(2.0, 1.15 / 3.0, 0.04)
+		stripe.mesh = stripe_mesh
+		stripe.position = Vector3(x + 1.0, 5.65 + (1 - i) * 1.15 / 3.0 - 0.19, z)
+		var stripe_mat := StandardMaterial3D.new()
+		stripe_mat.albedo_color = stripe_colours[i]
+		stripe_mat.roughness = 0.95
+		stripe.material_override = stripe_mat
+		add_child(stripe)
+	for star_x in [x + 0.65, x + 1.35]:
+		var star := MeshInstance3D.new()
+		var star_mesh := SphereMesh.new()
+		star_mesh.radius = 0.095
+		star_mesh.height = 0.12
+		star_mesh.radial_segments = 5
+		star_mesh.rings = 2
+		star.mesh = star_mesh
+		star.position = Vector3(star_x, 5.65, z - 0.035)
+		var star_mat := StandardMaterial3D.new()
+		star_mat.albedo_color = Color(0.82, 0.08, 0.07)
+		star.material_override = star_mat
+		add_child(star)
 
 
 func _build_ground() -> void:
