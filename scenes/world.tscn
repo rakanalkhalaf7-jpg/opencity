@@ -12,10 +12,10 @@
 [ext_resource type="Script" path="res://scripts/parked_cars.gd" id="10_parked"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
-sky_top_color = Color(0.32, 0.48, 0.72, 1)
-sky_horizon_color = Color(0.68, 0.74, 0.8, 1)
-ground_bottom_color = Color(0.18, 0.18, 0.2, 1)
-ground_horizon_color = Color(0.68, 0.74, 0.8, 1)
+sky_top_color = Color(0.38, 0.52, 0.68, 1)
+sky_horizon_color = Color(0.88, 0.72, 0.53, 1)
+ground_bottom_color = Color(0.30, 0.24, 0.18, 1)
+ground_horizon_color = Color(0.82, 0.66, 0.48, 1)
 
 [sub_resource type="Sky" id="Sky_1"]
 sky_material = SubResource("Sky_mat")
@@ -45,8 +45,8 @@ environment = SubResource("Env_1")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.766, 0, -0.643, -0.4925, 0.643, -0.5868, 0.4134, 0.766, 0.4925, 0, 60, 0)
-light_color = Color(1, 0.97, 0.9, 1)
-light_energy = 1.35
+light_color = Color(1.0, 0.91, 0.78, 1)
+light_energy = 1.45
 shadow_enabled = true
 directional_shadow_max_distance = 260.0
 
