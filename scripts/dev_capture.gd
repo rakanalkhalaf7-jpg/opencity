@@ -100,6 +100,10 @@ func _input(event: InputEvent) -> void:
 
 
 func capture(tag: String) -> void:
+	# Headless CI has no viewport texture; keep the movement tests useful without screenshots.
+	if DisplayServer.get_name() == "headless":
+		print("screenshot skipped in headless mode: ", tag)
+		return
 	var dir := ProjectSettings.globalize_path("res://screenshots")
 	DirAccess.make_dir_recursive_absolute(dir)
 
