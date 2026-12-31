@@ -125,6 +125,12 @@ func _build_main_entrance(centre_x: float, boundary_z: float) -> void:
 	# Utility poles and overhead cables frame the dusty roadside approach.
 	_build_entrance_utilities(boundary_z)
 
+	# Small roadside service buildings echo the simple beige structures in the reference.
+	_build_entrance_side_shops(centre_x, boundary_z)
+
+	# A tiny flag emblem completes the sign's three-part illustration.
+	_build_entrance_emblem_flag(centre_x + 3.2, sign_z + 0.52)
+
 	# Short dashed lane guides lead vehicles around the central island.
 	_build_entrance_lane_marks(centre_x, boundary_z)
 
@@ -177,6 +183,52 @@ func _build_entrance_lane_marks(centre_x: float, boundary_z: float) -> void:
 			add_child(mark)
 
 
+func _build_entrance_emblem_flag(x: float, z: float) -> void:
+	var colours: Array[Color] = [
+		Color(0.08, 0.42, 0.18), Color(0.92, 0.91, 0.84), Color(0.10, 0.10, 0.10)]
+	for i in 3:
+		var band := MeshInstance3D.new()
+		var mesh := BoxMesh.new()
+		mesh.size = Vector3(0.82, 0.16, 0.035)
+		band.mesh = mesh
+		band.position = Vector3(x, 4.55 - i * 0.16, z)
+		band.material_override = _plain_material(colours[i], 0.9)
+		add_child(band)
+	for star_x in [x - 0.16, x + 0.16]:
+		var star := MeshInstance3D.new()
+		var star_mesh := SphereMesh.new()
+		star_mesh.radius = 0.035
+		star_mesh.height = 0.045
+		star_mesh.radial_segments = 5
+		star_mesh.rings = 2
+		star.mesh = star_mesh
+		star.position = Vector3(star_x, 4.39, z - 0.025)
+		star.material_override = _plain_material(Color(0.82, 0.08, 0.07), 0.8)
+		add_child(star)
+
+
+func _build_entrance_side_shops(centre_x: float, boundary_z: float) -> void:
+	var wall := _plain_material(Color(0.73, 0.64, 0.51), 0.96)
+	var roof := _plain_material(Color(0.52, 0.43, 0.34), 0.96)
+	var glass := _plain_material(Color(0.12, 0.17, 0.19), 0.42)
+	for side in [-1.0, 1.0]:
+		var x := centre_x + side * 29.0
+		var z := boundary_z - 15.0
+		_add_box(Vector3(x, 2.2, z), Vector3(10.0, 4.4, 9.0), wall)
+		_add_box(Vector3(x, 4.48, z), Vector3(10.3, 0.18, 9.3), roof)
+		_add_box(Vector3(x, 1.35, z - 4.58), Vector3(5.2, 1.7, 0.10), glass)
+		_add_box(Vector3(x, 2.55, z - 4.68), Vector3(5.6, 0.16, 0.38),
+			_plain_material(Color(0.60, 0.27, 0.13), 0.86))
+
+	# A modest roadside board with the visible shop name from the reference description.
+	_add_box(Vector3(centre_x + 35.0, 3.8, boundary_z - 5.0),
+		Vector3(3.8, 1.6, 0.22), _plain_material(Color(0.84, 0.82, 0.74), 0.9))
+	_add_entrance_label("Olin", Vector3(centre_x + 35.0, 3.95, boundary_z - 4.86),
+		Color(0.12, 0.22, 0.30), 26)
+	_add_entrance_label("09", Vector3(centre_x + 35.0, 3.45, boundary_z - 4.86),
+		Color(0.22, 0.22, 0.20), 14)
+
+
 func _add_entrance_label(value: String, pos: Vector3, colour: Color, size: int) -> void:
 	var label := Label3D.new()
 	label.text = value
@@ -193,24 +245,25 @@ func _add_entrance_label(value: String, pos: Vector3, colour: Color, size: int) 
 
 
 func _build_entrance_palm(x: float, z: float) -> void:
+	# Small flat emblem sized to sit inside the sign artwork, not a full-size tree.
 	var trunk_mat := _plain_material(Color(0.34, 0.23, 0.13), 0.95)
 	var leaf_mat := _plain_material(Color(0.20, 0.36, 0.16), 0.92)
 	var trunk := MeshInstance3D.new()
 	var trunk_mesh := CylinderMesh.new()
-	trunk_mesh.top_radius = 0.16
-	trunk_mesh.bottom_radius = 0.25
-	trunk_mesh.height = 2.4
+	trunk_mesh.top_radius = 0.035
+	trunk_mesh.bottom_radius = 0.055
+	trunk_mesh.height = 0.72
 	trunk.mesh = trunk_mesh
 	trunk.material_override = trunk_mat
-	trunk.position = Vector3(x, 1.45, z)
+	trunk.position = Vector3(x, 4.40, z)
 	add_child(trunk)
 	for i in 6:
 		var leaf := MeshInstance3D.new()
 		var leaf_mesh := BoxMesh.new()
-		leaf_mesh.size = Vector3(0.28, 0.10, 1.7)
+		leaf_mesh.size = Vector3(0.07, 0.035, 0.58)
 		leaf.mesh = leaf_mesh
 		leaf.material_override = leaf_mat
-		leaf.position = Vector3(x, 2.65, z)
+		leaf.position = Vector3(x, 4.78, z)
 		leaf.rotation = Vector3(-0.25, TAU * float(i) / 6.0, 0.0)
 		add_child(leaf)
 
