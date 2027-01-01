@@ -102,10 +102,13 @@ func _build_visual() -> void:
 	tire_mat.roughness = 0.95
 
 	var body := MeshInstance3D.new()
-	var body_mesh := BoxMesh.new()
-	body_mesh.size = Vector3(2.1, 0.6, 5.6) if is_truck else Vector3(1.8, 0.5, 4.0)
+	var body_mesh := CapsuleMesh.new()
+	body_mesh.radius = 0.72 if is_truck else 0.62
+	body_mesh.height = 6.0 if is_truck else 4.4
 	body.mesh = body_mesh
 	body.material_override = body_mat
+	body.rotation.x = PI * 0.5
+	body.scale = Vector3(1.0, 0.48 if is_truck else 0.44, 0.72)
 	body.position = Vector3(0.0, 0.66, 0.0) if is_truck else Vector3(0.0, 0.62, 0.0)
 	add_child(body)
 
@@ -120,7 +123,7 @@ func _build_visual() -> void:
 
 	var cabin := MeshInstance3D.new()
 	var cabin_mesh := BoxMesh.new()
-	cabin_mesh.size = Vector3(1.9, 1.0, 1.5) if is_truck else Vector3(1.5, 0.45, 1.7)
+	cabin_mesh.size = Vector3(1.9, 1.0, 1.5) if is_truck else Vector3(1.5, 0.62, 1.7)
 	cabin.mesh = cabin_mesh
 	cabin.material_override = glass_mat
 	cabin.position = Vector3(0.0, 1.4, -1.9) if is_truck else Vector3(0.0, 1.08, -0.2)
