@@ -232,6 +232,7 @@ func _build_entrance_side_shops(centre_x: float, boundary_z: float) -> void:
 func _add_entrance_label(value: String, pos: Vector3, colour: Color, size: int) -> void:
 	var label := Label3D.new()
 	label.text = value
+	label.text_direction = TextServer.DIRECTION_RTL
 	label.position = pos
 	label.font_size = size
 	label.pixel_size = 0.012
@@ -516,6 +517,7 @@ func _add_shop_details(base: Vector3, width: float, depth: float, height: float)
 		_plain_material(Color(0.16, 0.34, 0.25), 0.88))
 	var shop_label := Label3D.new()
 	shop_label.text = "بقالة"
+	shop_label.text_direction = TextServer.DIRECTION_RTL
 	shop_label.position = Vector3(base.x, base.y + 3.12, front_z - 0.15)
 	shop_label.font_size = 24
 	shop_label.pixel_size = 0.010
