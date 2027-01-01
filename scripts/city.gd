@@ -240,7 +240,7 @@ func _add_entrance_label(value: String, pos: Vector3, colour: Color, size: int) 
 	label.outline_modulate = Color(0.16, 0.14, 0.12, 0.9)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.rotation.y = PI
+	# Label3D's front face already points toward the road; PI mirrors the Arabic text.
 	add_child(label)
 
 
@@ -521,7 +521,6 @@ func _add_shop_details(base: Vector3, width: float, depth: float, height: float)
 	shop_label.pixel_size = 0.010
 	shop_label.modulate = Color(1.0, 0.94, 0.78)
 	shop_label.outline_size = 4
-	shop_label.rotation.y = PI
 	add_child(shop_label)
 
 
