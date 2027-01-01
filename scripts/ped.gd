@@ -89,24 +89,55 @@ func _build_visual() -> void:
 	skin_mat.albedo_color = skin
 	skin_mat.roughness = 0.75
 
+	# A recognisable pedestrian silhouette: torso, neck, head, arms and legs.
 	var body := MeshInstance3D.new()
-	var capsule := CapsuleMesh.new()
-	capsule.radius = 0.26
-	capsule.height = 1.3
-	body.mesh = capsule
+	var torso := CapsuleMesh.new()
+	torso.radius = 0.23
+	torso.height = 0.92
+	body.mesh = torso
 	body.material_override = body_mat
-	body.position = Vector3(0.0, 0.72, 0.0)
+	body.position = Vector3(0.0, 0.91, 0.0)
 	_visual.add_child(body)
+
+	var neck := MeshInstance3D.new()
+	var neck_mesh := CylinderMesh.new()
+	neck_mesh.top_radius = 0.075
+	neck_mesh.bottom_radius = 0.075
+	neck_mesh.height = 0.14
+	neck.mesh = neck_mesh
+	neck.material_override = skin_mat
+	neck.position = Vector3(0.0, 1.40, 0.0)
+	_visual.add_child(neck)
+
+	for side in [-1.0, 1.0]:
+		var arm := MeshInstance3D.new()
+		var arm_mesh := CapsuleMesh.new()
+		arm_mesh.radius = 0.085
+		arm_mesh.height = 0.68
+		arm.mesh = arm_mesh
+		arm.material_override = body_mat
+		arm.position = Vector3(side * 0.29, 0.91, 0.0)
+		arm.rotation.z = side * -0.18
+		_visual.add_child(arm)
+
+		var leg := MeshInstance3D.new()
+		var leg_mesh := CapsuleMesh.new()
+		leg_mesh.radius = 0.105
+		leg_mesh.height = 0.72
+		leg.mesh = leg_mesh
+		leg.material_override = skin_mat
+		leg.position = Vector3(side * 0.13, 0.34, 0.0)
+		_visual.add_child(leg)
 
 	var head := MeshInstance3D.new()
 	var sphere := SphereMesh.new()
-	sphere.radius = 0.16
-	sphere.height = 0.32
+	sphere.radius = 0.17
+	sphere.height = 0.34
 	sphere.radial_segments = 12
 	sphere.rings = 6
 	head.mesh = sphere
 	head.material_override = skin_mat
-	head.position = Vector3(0.0, 1.56, 0.0)
+	head.position = Vector3(0.0, 1.62, 0.0)
 	_visual.add_child(head)
 
 	var col := CollisionShape3D.new()
