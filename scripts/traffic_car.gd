@@ -108,7 +108,7 @@ func _build_visual() -> void:
 	body.mesh = body_mesh
 	body.material_override = body_mat
 	body.rotation.x = PI * 0.5
-	body.scale = Vector3(1.0, 0.48 if is_truck else 0.44, 0.72)
+	body.scale = Vector3(1.0, 0.90 if is_truck else 0.88, 0.72)
 	body.position = Vector3(0.0, 0.66, 0.0) if is_truck else Vector3(0.0, 0.62, 0.0)
 	add_child(body)
 
