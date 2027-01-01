@@ -48,19 +48,19 @@ func _build_touch_gamepad() -> void:
 	add_child(_touch_layer)
 
 	# Left-hand directional pad.
-	_add_key_button("▲", KEY_W, Vector2(112, -204), Vector2(64, 64))
-	_add_key_button("▼", KEY_S, Vector2(112, -76), Vector2(64, 64))
-	_add_key_button("◀", KEY_A, Vector2(48, -140), Vector2(64, 64))
-	_add_key_button("▶", KEY_D, Vector2(176, -140), Vector2(64, 64))
+	_add_key_button("▲", KEY_W, Vector2(116, -250), Vector2(84, 84))
+	_add_key_button("▼", KEY_S, Vector2(116, -82), Vector2(84, 84))
+	_add_key_button("◀", KEY_A, Vector2(32, -166), Vector2(84, 84))
+	_add_key_button("▶", KEY_D, Vector2(200, -166), Vector2(84, 84))
 
 	# PlayStation-style face buttons on the right.
-	_add_key_button("△", KEY_SHIFT, Vector2(-174, -204), Vector2(62, 62), Color(0.20, 0.62, 0.36))
-	_add_key_button("□", KEY_F, Vector2(-238, -140), Vector2(62, 62), Color(0.28, 0.48, 0.88))
-	_add_key_button("○", KEY_E, Vector2(-110, -140), Vector2(62, 62), Color(0.82, 0.25, 0.30))
-	_add_key_button("×", KEY_SPACE, Vector2(-174, -76), Vector2(62, 62), Color(0.30, 0.48, 0.88))
+	_add_key_button("△", KEY_SHIFT, Vector2(-202, -250), Vector2(80, 80), Color(0.20, 0.62, 0.36), 32)
+	_add_key_button("□", KEY_F, Vector2(-286, -166), Vector2(80, 80), Color(0.28, 0.48, 0.88), 32)
+	_add_key_button("○", KEY_E, Vector2(-118, -166), Vector2(80, 80), Color(0.82, 0.25, 0.30), 32)
+	_add_key_button("×", KEY_SPACE, Vector2(-202, -82), Vector2(80, 80), Color(0.30, 0.48, 0.88), 32)
 
 	# Extra compact controls: boost, brake/jump are above; respawn is small.
-	_add_key_button("R", KEY_R, Vector2(-72, -70), Vector2(42, 42), Color(0.25, 0.27, 0.31), 18)
+	_add_key_button("R", KEY_R, Vector2(-92, -92), Vector2(54, 54), Color(0.25, 0.27, 0.31), 22)
 
 
 func _add_key_button(label: String, key: Key, offset: Vector2, size: Vector2,
